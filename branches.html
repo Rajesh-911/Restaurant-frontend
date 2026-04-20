@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branches - Gourmet Restaurant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .branch-card {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .branch-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .branch-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .branch-card p {
+            margin: 0.5rem 0;
+            color: #555;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 1rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🍽️ Gourmet Restaurant</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mainpage.html">Menu</a></li>
+                <li><a href="branches.html">Branches</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="booking.html">Book Table</a></li>
+                <li><a href="my-bookings.html">My Bookings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Our Restaurant Branches</h1>
+        <div class="grid-2">
+            <div class="branch-card">
+                <h3>🏙️ Downtown Bistro</h3>
+                <p><strong>📍 Location:</strong> 123 Main Street, New York</p>
+                <p><strong>📞 Phone:</strong> +1 (212) 555-0123</p>
+                <p><strong>📧 Email:</strong> downtown@restaurant.com</p>
+                <p><strong>⏰ Hours:</strong> 11:00 AM - 11:00 PM</p>
+                <p><strong>👥 Capacity:</strong> 50 guests</p>
+                <a href="booking.html?branch=1" class="btn" style="margin-top: 1rem;">Book at this Branch</a>
+            </div>
+            
+            <div class="branch-card">
+                <h3>🌊 Harbor View</h3>
+                <p><strong>📍 Location:</strong> 456 Ocean Avenue, Los Angeles</p>
+                <p><strong>📞 Phone:</strong> +1 (310) 555-0456</p>
+                <p><strong>📧 Email:</strong> harbor@restaurant.com</p>
+                <p><strong>⏰ Hours:</strong> 10:00 AM - 10:00 PM</p>
+                <p><strong>👥 Capacity:</strong> 75 guests</p>
+                <a href="booking.html?branch=2" class="btn" style="margin-top: 1rem;">Book at this Branch</a>
+            </div>
+            
+            <div class="branch-card">
+                <h3>🌿 Garden Terrace</h3>
+                <p><strong>📍 Location:</strong> 789 Park Road, Chicago</p>
+                <p><strong>📞 Phone:</strong> +1 (312) 555-0789</p>
+                <p><strong>📧 Email:</strong> garden@restaurant.com</p>
+                <p><strong>⏰ Hours:</strong> 9:00 AM - 9:00 PM</p>
+                <p><strong>👥 Capacity:</strong> 40 guests</p>
+                <a href="booking.html?branch=3" class="btn" style="margin-top: 1rem;">Book at this Branch</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Gourmet Restaurant. All rights reserved.</p>
+            <p style="margin-top: 0.5rem;">📞 +1 (555) 123-4567 | 📧 info@gourmetrestaurant.com</p>
+        </div>
+    </footer>
+
+    <script>
+        const currentPage = window.location.pathname.split('/').pop();
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if(link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

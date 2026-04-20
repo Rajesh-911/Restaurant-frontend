@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Gourmet Restaurant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .menu-category {
+            margin-bottom: 2rem;
+        }
+
+        .menu-category h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .menu-item-name {
+            font-weight: 500;
+        }
+
+        .menu-item-price {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🍽️ Gourmet Restaurant</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mainpage.html">Menu</a></li>
+                <li><a href="branches.html">Branches</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="booking.html">Book Table</a></li>
+                <li><a href="my-bookings.html">My Bookings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1 style="text-align: center; margin-bottom: 1rem;">Our Signature Menu</h1>
+            <p style="text-align: center; margin-bottom: 2rem; color: #666;">Crafted with passion and precision using the finest ingredients</p>
+            
+            <div class="menu-category">
+                <h3>🥗 Appetizers</h3>
+                <div class="menu-item"><span class="menu-item-name">Truffle Arancini</span><span class="menu-item-price">$12</span></div>
+                <div class="menu-item"><span class="menu-item-name">Carpaccio</span><span class="menu-item-price">$15</span></div>
+                <div class="menu-item"><span class="menu-item-name">Bruschetta</span><span class="menu-item-price">$9</span></div>
+                <div class="menu-item"><span class="menu-item-name">Stuffed Mushrooms</span><span class="menu-item-price">$11</span></div>
+            </div>
+            
+            <div class="menu-category">
+                <h3>🍝 Main Course</h3>
+                <div class="menu-item"><span class="menu-item-name">Grilled Salmon</span><span class="menu-item-price">$28</span></div>
+                <div class="menu-item"><span class="menu-item-name">Beef Tenderloin</span><span class="menu-item-price">$35</span></div>
+                <div class="menu-item"><span class="menu-item-name">Mushroom Risotto</span><span class="menu-item-price">$22</span></div>
+                <div class="menu-item"><span class="menu-item-name">Chicken Marsala</span><span class="menu-item-price">$24</span></div>
+            </div>
+            
+            <div class="menu-category">
+                <h3>🍰 Desserts</h3>
+                <div class="menu-item"><span class="menu-item-name">Tiramisu</span><span class="menu-item-price">$8</span></div>
+                <div class="menu-item"><span class="menu-item-name">Crème Brûlée</span><span class="menu-item-price">$9</span></div>
+                <div class="menu-item"><span class="menu-item-name">Chocolate Lava Cake</span><span class="menu-item-price">$10</span></div>
+                <div class="menu-item"><span class="menu-item-name">Cheesecake</span><span class="menu-item-price">$7</span></div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #e2e8f0;">
+                <p><strong>Dietary Information:</strong> Vegetarian, Vegan, and Gluten-free options available</p>
+                <p style="margin-top: 0.5rem;">Ask your server about today's specials!</p>
+                <a href="booking.html" class="btn" style="margin-top: 1rem;">Book a Table</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Gourmet Restaurant. All rights reserved.</p>
+            <p style="margin-top: 0.5rem;">📞 +1 (555) 123-4567 | 📧 info@gourmetrestaurant.com</p>
+        </div>
+    </footer>
+
+    <script>
+        const currentPage = window.location.pathname.split('/').pop();
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if(link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

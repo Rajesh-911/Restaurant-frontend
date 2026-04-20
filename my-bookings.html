@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Gourmet Restaurant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-danger {
+            background: #f56565;
+        }
+
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+
+        .booking-card {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+
+        .booking-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-confirmed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🍽️ Gourmet Restaurant</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mainpage.html">Menu</a></li>
+                <li><a href="branches.html">Branches</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="booking.html">Book Table</a></li>
+                <li><a href="my-bookings.html">My Bookings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>My Bookings</h1>
+        <div class="card">
+            <div id="bookingsContainer"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Gourmet Restaurant. All rights reserved.</p>
+            <p style="margin-top: 0.5rem;">📞 +1 (555) 123-4567 | 📧 info@gourmetrestaurant.com</p>
+        </div>
+    </footer>
+
+    <script>
+        // Set active nav link
+        const currentPage = window.location.pathname.split('/').pop();
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if(link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            }
+        });
+
+        // Load and display bookings
+        function loadBookings() {
+            const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            const container = document.getElementById('bookingsContainer');
+            
+            if(bookings.length === 0) {
+                container.innerHTML = '<div class="alert-info">No bookings found. <a href="booking.html" style="color: #667eea;">Book a table now!</a></div>';
+                return;
+            }
+            
+            // Sort by date (newest first)
+            bookings.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            container.innerHTML = bookings.map(booking => `
+                <div class="booking-card">
+                    <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap;">
+                        <div>
+                            <strong>Reference:</strong> ${booking.reference}<br>
+                            <strong>Name:</strong> ${booking.name}<br>
+                            <strong>Branch:</strong> ${booking.branch}<br>
+                            <strong>Date:</strong> ${booking.date}<br>
+                            <strong>Time:</strong> ${booking.time}<br>
+                            <strong>Guests:</strong> ${booking.guests}<br>
+                            ${booking.requests ? `<strong>Requests:</strong> ${booking.requests}<br>` : ''}
+                            <strong>Booked on:</strong> ${new Date(booking.createdAt).toLocaleDateString()}
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="booking-status status-${booking.status}">${booking.status.toUpperCase()}</span><br>
+                            <button class="btn btn-danger" style="margin-top: 1rem; padding: 0.5rem 1rem;" onclick="cancelBooking(${booking.id})">Cancel Booking</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Cancel booking
+        function cancelBooking(bookingId) {
+            if(confirm('Are you sure you want to cancel this booking?')) {
+                let bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+                bookings = bookings.filter(b => b.id != bookingId);
+                localStorage.setItem('bookings', JSON.stringify(bookings));
+                loadBookings();
+                alert('Booking cancelled successfully!');
+            }
+        }
+        
+        loadBookings();
+    </script>
+</body>
+</html>
